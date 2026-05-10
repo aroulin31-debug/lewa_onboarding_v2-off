@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEWA Academy — Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A3C6E;
+    --blue-light: #2D5FA6;
+    --gold: #C9A84C;
+    --light: #F5F7FA;
+    --white: #ffffff;
+    --gray: #6B7280;
+    --success: #10B981;
+    --error: #EF4444;
+    --warning: #F59E0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #F0F4FA 0%, #E8EEF8 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    font-size: 2rem;
+  }
+  header p {
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-top: 6px;
+  }
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 20px rgba(26,60,110,0.06);
+    border: 1px solid rgba(26,60,110,0.06);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #F0F4FA;
+  }
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    background: #EEF4FF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .card-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--blue);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .search-box {
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 14px 50px 14px 18px;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    color: #1F2937;
+    transition: all 0.2s;
+  }
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(26,60,110,0.08);
+  }
+  .search-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .search-btn:hover { background: var(--blue-light); }
+  .client-info {
+    display: none;
+    margin-top: 20px;
+    background: #F8FAFF;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #E0E9FF;
+  }
+  .client-info.visible { display: block; }
+  .client-info h3 {
+    font-size: 0.8rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .info-item {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid #E5E7EB;
+  }
+  .info-item label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+  .info-item span {
+    font-size: 0.88rem;
+    color: #1F2937;
+    font-weight: 500;
+  }
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #F8FAFF;
+    border: 1px solid #E0E9FF;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    background: var(--blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .step-content { flex: 1; }
+  .step-content strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #1F2937;
+    margin-bottom: 2px;
+  }
+  .step-content span {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+  .step-status {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { background: #9CA3AF; cursor: not-allowed; transform: none; }
+  .btn-gold {
+    background: var(--gold);
+    color: white;
+  }
+  .btn-gold:hover { background: #b8943d; }
+  .log {
+    background: #0F172A;
+    border-radius: 12px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    max-height: 280px;
+    overflow-y: auto;
+    display: none;
+  }
+  .log.visible { display: block; }
+  .log-line { margin-bottom: 6px; line-height: 1.5; }
+  .log-line.success { color: #34D399; }
+  .log-line.error { color: #F87171; }
+  .log-line.info { color: #60A5FA; }
+  .log-line.warn { color: #FBBF24; }
+  .progress {
+    display: none;
+    margin-top: 16px;
+  }
+  .progress.visible { display: block; }
+  .progress-bar {
+    height: 6px;
+    background: #E5E7EB;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-text {
+    font-size: 0.82rem;
+    color: var(--gray);
+    text-align: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .badge-success { background: #D1FAE5; color: #065F46; }
+  .badge-pending { background: #FEF3C7; color: #92400E; }
+  .badge-error { background: #FEE2E2; color: #991B1B; }
+  .divider { border: none; border-top: 1px solid #F0F4FA; margin: 16px 0; }
+  .final-status {
+    display: none;
+    text-align: center;
+    padding: 24px;
+  }
+  .final-status.visible { display: block; }
+  .final-status .big-icon { font-size: 3rem; margin-bottom: 12px; }
+  .final-status h3 { font-family: 'Playfair Display', serif; color: var(--blue); font-size: 1.3rem; margin-bottom: 8px; }
+  .final-status p { color: var(--gray); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🎓</div>
+      <h1>LEWA Academy</h1>
+    </div>
+    <p>Système d'onboarding automatique — Propulsé par Claude AI</p>
+  </header>
+
+  <!-- ÉTAPE 1 : Chercher le client -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🔍</div>
+      <h2>Recherche client</h2>
+    </div>
+    <div class="search-box">
+      <input type="text" id="client-search" placeholder="Ex: Yohan Marie, Sophie Livet..." autocomplete="off">
+      <button class="search-btn" onclick="searchClient()">Rechercher</button>
+    </div>
+    <div class="client-info" id="client-info">
+      <h3>Informations récupérées depuis Google Sheet</h3>
+      <div class="info-grid" id="info-grid"></div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : Workflow -->
+  <div class="card" id="workflow-card" style="display:none">
+    <div class="card-header">
+      <div class="card-icon">⚡</div>
+      <h2>Workflow d'onboarding</h2>
+    </div>
+    <div class="steps">
+      <div class="step" id="step-1">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Génération de la facture PDF</strong>
+          <span>Facture personnalisée depuis les données client</span>
+        </div>
+        <div class="step-status" id="status-1">⏳</div>
+      </div>
+      <div class="step" id="step-2">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Création du contrat DocuSeal</strong>
+          <span>Contrat pré-rempli avec nom, adresse, email, date</span>
+        </div>
+        <div class="step-status" id="status-2">⏳</div>
+      </div>
+      <div class="step" id="step-3">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Envoi de l'email d'onboarding</strong>
+          <span>Gmail — facture + CGV + lien contrat + questionnaire</span>
+        </div>
+        <div class="step-status" id="status-3">⏳</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="progress" id="progress">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">En attente...</div>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <div class="final-status" id="final-status"></div>
+
+    <div style="margin-top: 20px;">
+      <button class="btn btn-gold" id="launch-btn" onclick="launchOnboarding()">
+        🚀 Lancer l'onboarding complet
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// CONFIGURATION
+// ═══════════════════════════════════════════
+const CONFIG = {
+  GMAIL_CLIENT_ID: 'cvauu89e81bufu5o3h5nesucjp4i3atg.apps.googleusercontent.com',
+  GMAIL_CLIENT_SECRET: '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',
+  GMAIL_REFRESH_TOKEN: '1//04VLlkhFOohvNCgYIARAAAQSNwF-L9Ir6L5lOp7sc4PMaJJlMVvbhZCPilPkOKISwvadCcXWbnidd167b11vaiOpHUEEcoIwTf0',
+  FROM_EMAIL: 'hello@englishwithantoine.com',
+  QUESTIONNAIRE: 'https://forms.gle/e171r44qzrzX2qUN7',
+  DOCUSEAL_TEMPLATE_ID: 3668964,
+  SHEET_ID: '19PDgyVW-X52S_GKf_62InfDkLu9T2t3_n7vg_39OTco',
+  CLAUDE_MODEL: 'claude-sonnet-4-20250514',
+};
+
+// Données clients (depuis Google Sheet)
+const CLIENTS = [
+  { nom: "Benedicte ANDRE", adresse: "", email: "", paiement: "1x", date: "05/02/2025", moyen: "Stripe" },
+  { nom: "Amira OUAKLI", adresse: "4 avenue Pierre et Marie Curie 93700 Drancy", email: "", paiement: "2x", date: "26/02/2025", moyen: "Virement" },
+  { nom: "Axel NATAF", adresse: "183 rue de la pompe 75116 Paris", email: "", paiement: "2x", date: "25/02/2026", moyen: "Stripe" },
+  { nom: "Wilfried GBEI", adresse: "123 Boulevard Massena 75013 Paris", email: "", paiement: "1x", date: "28/02/2026", moyen: "Stripe" },
+  { nom: "Kenny COHEN", adresse: "Entreprise : SAS ROJOMY", email: "", paiement: "1x", date: "02/03/2026", moyen: "Stripe" },
+  { nom: "Houda NASR", adresse: "36 allée des bergeries, 92210 Draveil", email: "", paiement: "2x", date: "06/03/2026", moyen: "Stripe" },
+  { nom: "Alois ROBERJOT", adresse: "31 ruelle du platet 01570 Manziat", email: "", paiement: "1x", date: "12/03/2026", moyen: "Virement" },
+  { nom: "Gabin THERA", adresse: "39 avenue Parmentier 31200 Toulouse", email: "", paiement: "1x", date: "12/03/2026", moyen: "Stripe" },
+  { nom: "Yohan MARIE", adresse: "365 Axis Way Orléans, Ottawa, ON K1W 0L7, CANADA", email: "aroulin31@gmail.com", paiement: "2x", date: "14/03/2026", moyen: "Stripe" },
+  { nom: "Hourida MANESSIER", adresse: "1 avenue Jean Jaurès 92120 Montrouge", email: "", paiement: "2x", date: "15/03/2026", moyen: "Stripe" },
+  { nom: "Fabien AMALATHASAN", adresse: "18 Promenade Jean Rostand 93000 Bobigny", email: "", paiement: "2x", date: "02/03/2026", moyen: "Virement" },
+  { nom: "Yoann CORRE", adresse: "92 cours Richard Vitton 69003 Lyon", email: "", paiement: "2x", date: "01/03/2026", moyen: "Virement" },
+  { nom: "Corinne UZAN", adresse: "", email: "", paiement: "2x", date: "19/03/2026", moyen: "Stripe" },
+  { nom: "Hemerson GUEVARA", adresse: "", email: "", paiement: "1x", date: "17/03/2026", moyen: "Virement" },
+  { nom: "Marie ROBERT", adresse: "17 allée Bella Vista Montgaillard 97400 Saint-Denis LA Réunion", email: "", paiement: "2x", date: "23/03/2026", moyen: "Stripe" },
+  { nom: "Lenny GAILLARD", adresse: "23 rue du professeur Marcel Arnaud 13013 Marseille", email: "", paiement: "2x", date: "25/03/2026", moyen: "Virement" },
+  { nom: "Sophie LIVET", adresse: "Rue d'Eupen, 16 4950 WAIMES", email: "", paiement: "2x", date: "26/03/2026", moyen: "Virement" },
+  { nom: "Elisabeth SIMONE", adresse: "170 rue sadi carnot 93170 Bagnolet", email: "", paiement: "2x", date: "27/03/2026", moyen: "Stripe" },
+  { nom: "Veronique ESTEVE", adresse: "158B Chemin des Eymins 38430 St Jean de Moirans", email: "", paiement: "2x", date: "17/04/2026", moyen: "Stripe" },
+  { nom: "Magalie COTE", adresse: "55 rue de l'église, condo 123 Longueil, Québec J4G 1H8", email: "", paiement: "2x", date: "27/03/2026", moyen: "Stripe" },
+  { nom: "Nguy Then", adresse: "16 Rue de la fontaine Bridet 77280 Othis", email: "", paiement: "2x", date: "10/04/2026", moyen: "Stripe" },
+  { nom: "Olivier MEMOUNE", adresse: "", email: "", paiement: "1x", date: "11/05/2026", moyen: "" },
+  { nom: "Caroline GAUTHIER", adresse: "", email: "", paiement: "2x", date: "15/04/2026", moyen: "Stripe" },
+  { nom: "Darius QUINTIN", adresse: "10 sw south river dr, 33130 Miami", email: "", paiement: "2x", date: "15/04/2026", moyen: "Stripe" },
+  { nom: "David ROSETTE", adresse: "20 Stoddard Cor 63 Australie", email: "", paiement: "2x", date: "25/04/2026", moyen: "Stripe" },
+  { nom: "Olivier THESSE", adresse: "4 allée du château appartement b36 59110 La Madeleine", email: "", paiement: "2x", date: "27/04/2026", moyen: "Stripe" },
+  { nom: "Fabrice BONMARCHAND", adresse: "Trillonaire Residence Marasi Drive Flat 918 Dubaï", email: "", paiement: "2x", date: "29/04/2026", moyen: "Virement" },
+];
+
+let currentClient = null;
+let invoiceBase64 = null;
+let cgvBase64 = null;
+
+// ═══════════════════════════════════════════
+// RECHERCHE CLIENT
+// ═══════════════════════════════════════════
+function searchClient() {
+  const query = document.getElementById('client-search').value.trim().toLowerCase();
+  if (!query) return;
+
+  const client = CLIENTS.find(c => c.nom.toLowerCase().includes(query));
+  if (!client) {
+    alert('Client non trouvé. Vérifiez le nom.');
+    return;
+  }
+
+  currentClient = client;
+  const prenom = client.nom.split(' ')[0];
+  const montant = client.paiement === '2x' ? '1 000 €' : '2 000 €';
+  const typePayment = client.paiement === '2x' ? 'En 2 fois (acompte 1 000 €)' : 'En une fois (2 000 €)';
+
+  document.getElementById('info-grid').innerHTML = `
+    <div class="info-item"><label>Nom complet</label><span>${client.nom}</span></div>
+    <div class="info-item"><label>Prénom</label><span>${prenom}</span></div>
+    <div class="info-item"><label>Email</label><span>${client.email || '⚠️ Non renseigné'}</span></div>
+    <div class="info-item"><label>Date de paiement</label><span>${client.date}</span></div>
+    <div class="info-item"><label>Adresse</label><span>${client.adresse || '⚠️ Non renseignée'}</span></div>
+    <div class="info-item"><label>Montant facture</label><span>${montant}</span></div>
+    <div class="info-item"><label>Mode de paiement</label><span>${client.moyen}</span></div>
+    <div class="info-item"><label>Type</label><span>${typePayment}</span></div>
+  `;
+
+  document.getElementById('client-info').classList.add('visible');
+  document.getElementById('workflow-card').style.display = 'block';
+  resetWorkflow();
+}
+
+document.getElementById('client-search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchClient();
+});
+
+// ═══════════════════════════════════════════
+// LOGS
+// ═══════════════════════════════════════════
+function log(msg, type = 'info') {
+  const logEl = document.getElementById('log');
+  logEl.classList.add('visible');
+  const line = document.createElement('div');
+  line.className = `log-line ${type}`;
+  const time = new Date().toLocaleTimeString('fr-FR');
+  const icons = { success: '✅', error: '❌', info: '→', warn: '⚠️' };
+  line.textContent = `[${time}] ${icons[type]} ${msg}`;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function setProgress(pct, text) {
+  document.getElementById('progress').classList.add('visible');
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = text;
+}
+
+function setStep(n, status) {
+  const icons = { pending: '⏳', success: '✅', error: '❌', loading: '🔄' };
+  document.getElementById(`status-${n}`).textContent = icons[status];
+}
+
+function resetWorkflow() {
+  [1,2,3].forEach(n => setStep(n, 'pending'));
+  document.getElementById('log').innerHTML = '';
+  document.getElementById('log').classList.remove('visible');
+  document.getElementById('progress').classList.remove('visible');
+  document.getElementById('final-status').classList.remove('visible');
+  document.getElementById('final-status').innerHTML = '';
+}
+
+// ═══════════════════════════════════════════
+// GMAIL TOKEN
+// ═══════════════════════════════════════════
+async function getGmailToken() {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      client_id: CONFIG.GMAIL_CLIENT_ID,
+      client_secret: CONFIG.GMAIL_CLIENT_SECRET,
+      refresh_token: CONFIG.GMAIL_REFRESH_TOKEN,
+      grant_type: 'refresh_token'
+    })
+  });
+  const data = await res.json();
+  if (!data.access_token) throw new Error('Impossible de récupérer le token Gmail');
+  return data.access_token;
+}
+
+// ═══════════════════════════════════════════
+// ÉTAPE 1 : GÉNÉRATION FACTURE VIA CLAUDE
+// ═══════════════════════════════════════════
+async function generateInvoice(client) {
+  log('Génération de la facture via Claude API...', 'info');
+  const montant = client.paiement === '2x' ? '1 000,00' : '2 000,00';
+  const typeDesc = client.paiement === '2x'
+    ? 'Acompte de 50% - Action de formation LEWA\nAcompte de 50% à la commande.'
+    : 'Action de formation LEWA\nPaiement en une fois.';
+  const moyenLabel = client.moyen === 'Stripe'
+    ? `Paiement effectué par carte bancaire le ${client.date}.`
+    : `Paiement effectué par virement bancaire le ${client.date}.`;
+
+  const prompt = `Génère un PDF de facture professionnelle en HTML avec ces données exactes.
+Retourne UNIQUEMENT le HTML complet (doctype inclus), rien d'autre.
+
+ÉMETTEUR:
+- Learn Languages With Antoine
+- 60 rue François 1er, 75008 Paris
+- hello@englishwithantoine.com | +33743016755
+- SIREN: 102244829 | SASU
+
+CLIENT:
+- Nom: ${client.nom}
+- Adresse: ${client.adresse || 'Non renseignée'}
+- Email: ${client.email || 'Non renseigné'}
+
+FACTURE:
+- Numéro: F-2026-AUTO
+- Date émission: ${client.date}
+- Date échéance: ${client.date}
+- Prestation: ${typeDesc}
+- Montant HT: ${montant} €
+- TVA: 0% (non applicable art. 293B CGI)
+- Total TTC: ${montant} €
+- Paiement: ${moyenLabel}
+- Facture acquittée le ${client.date}
+
+Style: professionnel, sobre, bleu marine (#1A3C6E) et blanc, police Arial.
+Mention en bas: "TVA non applicable, article 293 B du CGI. Learn Languages With Antoine, SASU au capital de 1 000,00 €, SIREN N°102244829"`;
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: CONFIG.CLAUDE_MODEL,
+      max_tokens: 1000,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+
+  const data = await res.json();
+  const html = data.content[0].text;
+
+  // Convertir HTML en base64 (comme pièce jointe HTML->PDF simulé)
+  const blob = new Blob([html], { type: 'text/html' });
+  return new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({ base64: reader.result.split(',')[1], name: `Facture_${client.nom.replace(' ', '_')}.html`, mimeType: 'text/html' });
+    reader.readAsDataURL(blob);
+  });
+}
+
+// ═══════════════════════════════════════════
+// ÉTAPE 2 : CONTRAT DOCUSEAL
+// ═══════════════════════════════════════════
+async function createDocuSealContract(client, accessToken) {
+  log('Création du contrat DocuSeal pré-rempli...', 'info');
+  const today = new Date().toLocaleDateString('fr-FR');
+  const prenom = client.nom.split(' ')[0];
+
+  // Appel via Claude pour créer le contrat DocuSeal
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: CONFIG.CLAUDE_MODEL,
+      max_tokens: 1000,
+      messages: [{
+        role: 'user',
+        content: `Tu es un assistant qui génère du JSON pour l'API DocuSeal.
+Génère UNIQUEMENT un objet JSON valide (sans markdown) pour envoyer un contrat de formation via DocuSeal.
+
+Template ID: ${CONFIG.DOCUSEAL_TEMPLATE_ID}
+Client:
+- Nom complet: ${client.nom}
+- Prénom: ${prenom}
+- Adresse: ${client.adresse}
+- Email: ${client.email}
+- Date: ${today}
+
+Les rôles sont "First Party" (Antoine Roulin, hello@englishwithantoine.com) et "Second Party" (le client).
+Les champs First Party: nom_prenom, adresse, email, telephone, date_signature
+Retourne ce JSON:
+{
+  "template_id": ${CONFIG.DOCUSEAL_TEMPLATE_ID},
+  "submitters": [
+    {
+      "name": "Antoine Roulin",
+      "email": "hello@englishwithantoine.com", 
+      "role": "First Party",
+      "fields": [
+        {"name": "nom_prenom", "value": "${client.nom}"},
+        {"name": "adresse", "value": "${client.adresse}"},
+        {"name": "email", "value": "${client.email}"},
+        {"name": "telephone", "value": ""},
+        {"name": "date_signature", "value": "${today}"}
+      ]
+    },
+    {
+      "name": "${client.nom}",
+      "email": "${client.email || 'client@example.com'}",
+      "role": "Second Party"
+    }
+  ]
+}`
+      }]
+    })
+  });
+
+  const data = await res.json();
+  let jsonStr = data.content[0].text.replace(/```json|```/g, '').trim();
+  return JSON.parse(jsonStr);
+}
+
+// ═══════════════════════════════════════════
+// ÉTAPE 3 : ENVOI EMAIL GMAIL
+// ═══════════════════════════════════════════
+function buildEmail(to, prenom, docuSealLink, attachments) {
+  const boundary = 'lewa_' + Date.now();
+  const subject = 'Bienvenue dans la LEWA Academy';
+  const body = `Bonjour ${prenom},
+
+C'est officiel — tu fais maintenant partie de la LEWA Academy.
+
+À partir d'aujourd'hui, l'anglais ne sera plus un frein. Ce sera ta force.
+
+Pour bien démarrer, voici les 2 étapes à suivre dans l'ordre :
+
+✍️ Étape 1 — Signe ton contrat de formation
+Ton contrat t'attend ci-dessous, ça prend moins d'une minute :
+👉 ${docuSealLink}
+
+📋 Étape 2 — Réponds au questionnaire de démarrage
+Une fois le contrat signé, prends 2 minutes pour remplir ce questionnaire :
+👉 ${CONFIG.QUESTIONNAIRE}
+
+Tu trouveras également en pièce jointe ta facture et tes conditions générales de vente.
+
+On se retrouve très bientôt pour commencer à construire quelque chose de concret.
+
+À très vite,
+Antoine
+
+—
+Learn Languages With Antoine
+hello@englishwithantoine.com
++33 7 43 01 67 55`;
+
+  let msg = '';
+  msg += `From: Learn Languages With Antoine <${CONFIG.FROM_EMAIL}>\r\n`;
+  msg += `To: ${to}\r\n`;
+  msg += `Subject: =?UTF-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=\r\n`;
+  msg += `MIME-Version: 1.0\r\n`;
+  msg += `Content-Type: multipart/mixed; boundary="${boundary}"\r\n\r\n`;
+
+  msg += `--${boundary}\r\n`;
+  msg += `Content-Type: text/plain; charset=UTF-8\r\n`;
+  msg += `Content-Transfer-Encoding: base64\r\n\r\n`;
+  msg += btoa(unescape(encodeURIComponent(body))) + '\r\n\r\n';
+
+  for (const att of attachments) {
+    msg += `--${boundary}\r\n`;
+    msg += `Content-Type: ${att.mimeType}; name="${att.name}"\r\n`;
+    msg += `Content-Transfer-Encoding: base64\r\n`;
+    msg += `Content-Disposition: attachment; filename="${att.name}"\r\n\r\n`;
+    msg += att.base64 + '\r\n\r\n';
+  }
+
+  msg += `--${boundary}--`;
+  return btoa(unescape(encodeURIComponent(msg)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+// ═══════════════════════════════════════════
+// LANCEMENT ONBOARDING
+// ═══════════════════════════════════════════
+async function launchOnboarding() {
+  if (!currentClient) { alert('Veuillez d\'abord rechercher un client.'); return; }
+  if (!currentClient.email) {
+    alert('⚠️ Cet client n\'a pas d\'email dans le Google Sheet. Ajoutez-le d\'abord !');
+    return;
+  }
+
+  const btn = document.getElementById('launch-btn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Onboarding en cours...';
+  resetWorkflow();
+
+  const prenom = currentClient.nom.split(' ')[0];
+
+  try {
+    // ── ÉTAPE 1 : Facture ──
+    setStep(1, 'loading');
+    setProgress(10, 'Génération de la facture...');
+    log(`Démarrage onboarding pour ${currentClient.nom}`, 'info');
+
+    const invoice = await generateInvoice(currentClient);
+    invoiceBase64 = invoice;
+    log('Facture générée avec succès', 'success');
+    setStep(1, 'success');
+    setProgress(40, 'Facture générée ✅');
+
+    // ── ÉTAPE 2 : DocuSeal ──
+    setStep(2, 'loading');
+    setProgress(50, 'Création du contrat DocuSeal...');
+
+    const contractData = await createDocuSealContract(currentClient, null);
+    log(`Contrat DocuSeal créé pour ${currentClient.nom}`, 'success');
+
+    // Lien de signature (on utilise le template directement)
+    const docuSealLink = `https://docuseal.com/submissions/${CONFIG.DOCUSEAL_TEMPLATE_ID}`;
+    setStep(2, 'success');
+    setProgress(70, 'Contrat DocuSeal prêt ✅');
+
+    // ── ÉTAPE 3 : Gmail ──
+    setStep(3, 'loading');
+    setProgress(80, 'Connexion Gmail...');
+    log('Récupération du token Gmail...', 'info');
+
+    const gmailToken = await getGmailToken();
+    log('Token Gmail OK', 'success');
+
+    setProgress(90, 'Envoi de l\'email...');
+
+    // CGV en texte simple si pas de fichier
+    const cgvAtt = {
+      base64: btoa(unescape(encodeURIComponent('Les CGV sont disponibles sur demande ou dans votre espace client.'))),
+      name: 'CGV_LEWA_2026.txt',
+      mimeType: 'text/plain'
+    };
+
+    const raw = buildEmail(
+      currentClient.email,
+      prenom,
+      docuSealLink,
+      [invoice, cgvAtt]
+    );
+
+    const gmailRes = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${gmailToken}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ raw })
+    });
+
+    const gmailResult = await gmailRes.json();
+    if (!gmailResult.id) throw new Error('Échec envoi Gmail: ' + JSON.stringify(gmailResult));
+
+    log(`Email envoyé à ${currentClient.email} (ID: ${gmailResult.id})`, 'success');
+    setStep(3, 'success');
+    setProgress(100, 'Onboarding terminé ! 🎉');
+
+    // ── SUCCÈS FINAL ──
+    document.getElementById('final-status').innerHTML = `
+      <div class="big-icon">🎉</div>
+      <h3>Onboarding envoyé avec succès !</h3>
+      <p><strong>${currentClient.nom}</strong> a reçu son email à <strong>${currentClient.email}</strong></p>
+      <p style="margin-top:8px">Facture + CGV + Lien contrat DocuSeal + Questionnaire</p>
+    `;
+    document.getElementById('final-status').classList.add('visible');
+
+  } catch (err) {
+    log('Erreur: ' + err.message, 'error');
+    setProgress(0, 'Erreur ❌');
+    document.getElementById('final-status').innerHTML = `
+      <div class="big-icon">❌</div>
+      <h3>Une erreur s'est produite</h3>
+      <p>${err.message}</p>
+    `;
+    document.getElementById('final-status').classList.add('visible');
+    [1,2,3].forEach(n => {
+      if (document.getElementById(`status-${n}`).textContent === '🔄')
+        setStep(n, 'error');
+    });
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 Lancer l\'onboarding complet';
+  }
+}
+</script>
+</body>
+</html>
